@@ -1,0 +1,19 @@
+# Package Managers
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+bun.lock
+bun.lockb
+
+# Miscellaneous
+/static/
+
+# shadcn-svelte primitives
+# Kept exactly as the registry generates them, so that regenerating a component
+# (npx shadcn-svelte@latest add <component> --overwrite) stays a clean overwrite
+# and the diff shows real customizations instead of reordered Tailwind classes.
+/src/lib/components/ui/
+
+# Markdown
+# Hand-formatted: trailing "\" line breaks and *emphasis* that Prettier rewrites.
+*.md

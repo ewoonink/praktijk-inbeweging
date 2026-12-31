@@ -1,0 +1,15 @@
+{
+	"permissions": {
+		"allow": [],
+		"deny": [
+			"WebFetch(domain:http-intake.logs.us5.datadoghq.com)",
+			"Read(./.env)",
+			"Read(./.env.*)"
+		],
+		"additionalDirectories": []
+	},
+	"enabledMcpjsonServers": [
+    "playwright-extension"
+  ],
+	"autoMemoryEnabled": false
+}

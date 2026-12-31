@@ -1,0 +1,223 @@
+/**
+ * Every colour on this site, in one place. Nothing else defines a colour: pages
+ * and components only ever reference the tokens below, so this file is the one
+ * you edit to restyle the site. The names of the site and shadcn tokens are
+ * fixed by `src/lib/styles/base.css`.
+ *
+ * How it is organised:
+ *
+ * 1. Palettes — the site is built from two colours: a green, and a second
+ *    colour next to it. Each is a hue and a chroma (the third and second
+ *    oklch values); the green also has a lightness, so a deeper green stays
+ *    deep. Every token below is computed from these five numbers, so changing
+ *    the palette never means touching more than one block.
+ *
+ *    Visitors see the palette whose block also carries `:root`. To change
+ *    the default, move `:root,` to another block. The other blocks stay as
+ *    alternatives: they apply when <html> has their `data-palette`, which the
+ *    palette switcher sets (`#site/components/PaletteSwitcher.svelte`, opened
+ *    with `?kleuren` in the URL). A new palette is a block here and an entry
+ *    in the switcher's list, with the same id.
+ *
+ * 2. Site tokens — named after what they are *for* (`--text-heading`, `--rule`),
+ *    not after what colour they happen to be. `--surface-brand`, `--brand`,
+ *    `--brand-strong`, `--on-brand` and `--decor` are this site's own
+ *    additions, used by its own components only.
+ *
+ * 3. shadcn tokens — the names the components under `src/lib/components/ui`
+ *    expect. Where they mean the same thing as a site token they point at it.
+ *
+ * Light values sit in `:root`, dark values in `.dark`. `mode-watcher` puts the
+ * `.dark` class on <html>, so both themes stay in step automatically. Every
+ * token is declared on <html>, so a token that refers to another one is worked
+ * out again whenever the palette or the theme changes.
+ */
+
+/* ── 1. Palettes ───────────────────────────────────────────────────────── */
+
+/* Saliegroen + warm zand: the default, what visitors see. */
+:root,
+[data-palette='salie-zand'] {
+	--green-lightness: 0.47;
+	--green-hue: 150;
+	--green-chroma: 0.055;
+	--second-hue: 72;
+	--second-chroma: 0.06;
+}
+
+[data-palette='diepgroen-terracotta'] {
+	--green-lightness: 0.4;
+	--green-hue: 162;
+	--green-chroma: 0.07;
+	--second-hue: 42;
+	--second-chroma: 0.11;
+}
+
+[data-palette='groen-blauw'] {
+	--green-lightness: 0.47;
+	--green-hue: 148;
+	--green-chroma: 0.075;
+	--second-hue: 235;
+	--second-chroma: 0.06;
+}
+
+/* Zeegroen from the logo (#2E7D76), a touch darker so white text on a
+   button keeps its contrast, with warm sand. */
+[data-palette='zeegroen-zand'] {
+	--green-lightness: 0.5;
+	--green-hue: 187;
+	--green-chroma: 0.077;
+	--second-hue: 75;
+	--second-chroma: 0.05;
+}
+
+[data-palette='olijf-oker'] {
+	--green-lightness: 0.47;
+	--green-hue: 125;
+	--green-chroma: 0.065;
+	--second-hue: 85;
+	--second-chroma: 0.11;
+}
+
+[data-palette='mos-lavendel'] {
+	--green-lightness: 0.45;
+	--green-hue: 140;
+	--green-chroma: 0.06;
+	--second-hue: 300;
+	--second-chroma: 0.06;
+}
+
+[data-palette='eucalyptus-perzik'] {
+	--green-lightness: 0.48;
+	--green-hue: 168;
+	--green-chroma: 0.05;
+	--second-hue: 55;
+	--second-chroma: 0.08;
+}
+
+/* The most sober: a deep forest green with an almost neutral warm grey. */
+[data-palette='bosgroen-steen'] {
+	--green-lightness: 0.38;
+	--green-hue: 155;
+	--green-chroma: 0.08;
+	--second-hue: 70;
+	--second-chroma: 0.015;
+}
+
+/* ── 2. and 3. Tokens, light ───────────────────────────────────────────── */
+
+:root {
+	color-scheme: light;
+
+	/* Surfaces: what sits behind things */
+	/** The page itself: white with a breath of the second colour. */
+	--surface-page: oklch(0.993 0.004 var(--second-hue));
+	/** Bands in the second colour: the hero, the call to action, code, tables. */
+	--surface-tinted: oklch(0.962 calc(var(--second-chroma) * 0.4) var(--second-hue));
+	/** A light green: the balls behind the icons. */
+	--surface-brand: oklch(0.935 calc(var(--green-chroma) * 0.6) var(--green-hue));
+
+	/* Text */
+	/** Headings and other text that carries the brand. */
+	--text-heading: oklch(0.31 calc(var(--green-chroma) * 0.7) var(--green-hue));
+	/** Running text. */
+	--text-body: oklch(0.27 0.01 var(--green-hue));
+	/** Subtitles, leads, quotes: present but stepped back. */
+	--text-subtle: oklch(0.45 0.02 var(--green-hue));
+	/** Dates and anything else you only read on purpose. */
+	--text-meta: oklch(0.5 0.015 var(--green-hue));
+
+	/* The green itself */
+	/** Buttons, icons, links: at least 4.5:1 against the page and the bands. */
+	--brand: oklch(var(--green-lightness) var(--green-chroma) var(--green-hue));
+	/** The green when hovered or pressed. */
+	--brand-strong: oklch(calc(var(--green-lightness) - 0.08) var(--green-chroma) var(--green-hue));
+	/** Text on a green button. */
+	--on-brand: oklch(0.99 0.005 var(--green-hue));
+
+	/** The second colour at full strength. Decoration only — never text, its
+	    contrast is too low for that. */
+	--decor: oklch(0.74 var(--second-chroma) var(--second-hue));
+
+	/* Links */
+	--link: var(--brand);
+	--link-hover: var(--brand-strong);
+
+	/* Lines: borders, dividers, rules */
+	--rule: oklch(0.9 calc(var(--second-chroma) * 0.4) var(--second-hue));
+
+	/* shadcn-svelte tokens */
+	--radius: 0.625rem;
+	--background: var(--surface-page);
+	--foreground: var(--text-body);
+	--card: var(--surface-page);
+	--card-foreground: var(--text-body);
+	--popover: var(--surface-page);
+	--popover-foreground: var(--text-body);
+	--primary: var(--brand);
+	--primary-foreground: var(--on-brand);
+	--secondary: var(--surface-tinted);
+	--secondary-foreground: var(--text-heading);
+	--muted: var(--surface-tinted);
+	--muted-foreground: var(--text-meta);
+	--accent: var(--surface-brand);
+	--accent-foreground: var(--text-heading);
+	--destructive: oklch(0.577 0.245 27.325);
+	--border: var(--rule);
+	--input: var(--rule);
+	--ring: var(--brand);
+	--chart-1: oklch(0.646 0.222 41.116);
+	--chart-2: oklch(0.6 0.118 184.704);
+	--chart-3: oklch(0.398 0.07 227.392);
+	--chart-4: oklch(0.828 0.189 84.429);
+	--chart-5: oklch(0.769 0.188 70.08);
+	--sidebar: oklch(0.985 0 0);
+	--sidebar-foreground: oklch(0.145 0 0);
+	--sidebar-primary: oklch(0.205 0 0);
+	--sidebar-primary-foreground: oklch(0.985 0 0);
+	--sidebar-accent: oklch(0.97 0 0);
+	--sidebar-accent-foreground: oklch(0.205 0 0);
+	--sidebar-border: oklch(0.922 0 0);
+	--sidebar-ring: oklch(0.708 0 0);
+}
+
+/* ── 2. and 3. Tokens, dark ────────────────────────────────────────────── */
+
+.dark {
+	color-scheme: dark;
+
+	/* Same tokens, same meanings. Only the lightness changes: on a dark page
+	   the green has to be lighter than its background instead of darker. The
+	   shadcn tokens that point at site tokens follow by themselves. */
+	--surface-page: oklch(0.19 0.01 var(--green-hue));
+	--surface-tinted: oklch(0.235 calc(var(--second-chroma) * 0.35) var(--second-hue));
+	--surface-brand: oklch(0.29 calc(var(--green-chroma) * 0.7) var(--green-hue));
+
+	--text-heading: oklch(0.93 calc(var(--green-chroma) * 0.4) var(--green-hue));
+	--text-body: oklch(0.9 0.01 var(--green-hue));
+	--text-subtle: oklch(0.76 0.015 var(--green-hue));
+	--text-meta: oklch(0.7 0.015 var(--green-hue));
+
+	--brand: oklch(0.8 var(--green-chroma) var(--green-hue));
+	--brand-strong: oklch(0.88 var(--green-chroma) var(--green-hue));
+	--on-brand: oklch(0.2 0.02 var(--green-hue));
+
+	--decor: oklch(0.58 var(--second-chroma) var(--second-hue));
+
+	--rule: oklch(0.32 0.012 var(--green-hue));
+
+	--destructive: oklch(0.704 0.191 22.216);
+	--chart-1: oklch(0.488 0.243 264.376);
+	--chart-2: oklch(0.696 0.17 162.48);
+	--chart-3: oklch(0.769 0.188 70.08);
+	--chart-4: oklch(0.627 0.265 303.9);
+	--chart-5: oklch(0.645 0.246 16.439);
+	--sidebar: oklch(0.205 0 0);
+	--sidebar-foreground: oklch(0.985 0 0);
+	--sidebar-primary: oklch(0.488 0.243 264.376);
+	--sidebar-primary-foreground: oklch(0.985 0 0);
+	--sidebar-accent: oklch(0.269 0 0);
+	--sidebar-accent-foreground: oklch(0.985 0 0);
+	--sidebar-border: oklch(1 0 0 / 10%);
+	--sidebar-ring: oklch(0.439 0 0);
+}

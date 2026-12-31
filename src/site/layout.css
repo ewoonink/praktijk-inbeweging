@@ -1,0 +1,22 @@
+/**
+ * The measures every part of the page lines up on: the space at the screen
+ * edge, the width of the header and the bands, and the width of a column of
+ * text. Components read them with a fallback, so they also work without this
+ * file.
+ */
+
+:root {
+	/** Space between the content and the edge of the screen. */
+	--page-gutter: 1.25rem;
+	/** Widest the header, the pages, the bands and the footer get. They all
+	    start at the same left edge, under the logo. */
+	--page-max: 66rem;
+	/** Widest a column of running text gets: about 75 characters. */
+	--page-column: 46rem;
+}
+
+@media (min-width: 48rem) {
+	:root {
+		--page-gutter: 2rem;
+	}
+}
