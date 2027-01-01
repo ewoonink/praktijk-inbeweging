@@ -41,8 +41,7 @@
 </a>
 
 <style>
-	/* The logo gives way first when the header gets tight, so the appointment
-	   button and the menu always fit next to it. */
+	/* The logo shrinks along on a screen narrower than itself. */
 	.logo {
 		display: flex;
 		flex: 0 1 auto;

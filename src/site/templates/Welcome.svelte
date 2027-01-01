@@ -89,7 +89,7 @@
 		margin-block-start: 0;
 	}
 
-	/* The links to Esther's sites: each on a line of its own, underlined and
+	/* The links to Esther's sites: each on a line of its own and
 	   44px high, so they stand out and are easy to hit with a thumb. */
 	.intro :global(ul) {
 		margin: 1rem 0 0;
@@ -103,7 +103,6 @@
 		gap: 0.75rem;
 		min-height: 44px;
 		font-weight: 600;
-		text-decoration-line: underline;
 		/* Beside its icon the longest one does not fit on the narrowest phones. */
 		white-space: normal;
 	}
@@ -113,7 +112,7 @@
 	}
 
 	/* The icon in front of each link, which `remarkLinkIcons` puts there, in a
-	   round green field like the balls in `PageCards`. The field is the icon's
+	   round green field. The field is the icon's
 	   own padding: 28px of drawing in a ball of 44px, as high as the link.
 	   Smaller, the weave of the endless knot closes up. */
 	.intro :global(li svg) {
@@ -128,8 +127,11 @@
 		stroke-width: 1.75;
 	}
 
-	/* Phone numbers and addresses do not break in the middle. */
+	/* Underlined, not only coloured: someone who does not see the colour
+	   difference still sees the link (WCAG 1.4.1). Phone numbers and addresses
+	   do not break in the middle. */
 	.intro :global(a) {
+		text-decoration-line: underline;
 		white-space: nowrap;
 	}
 

@@ -2,7 +2,7 @@
  * The site-wide structured data: the website, and the practice as a local
  * business. Search engines and AI search read the name, address and phone
  * number from here, so it is built from the same `practice.ts` as the visible
- * footer and contact page — the two can never disagree.
+ * footer and welcome page — the two can never disagree.
  *
  * `Physiotherapy` is schema.org's own type for a physiotherapy practice, a
  * kind of `LocalBusiness`. Fields the practice has not given (opening hours)
@@ -33,6 +33,7 @@ export const structuredData = {
 			'@type': 'Physiotherapy',
 			'@id': practiceId,
 			name: practice.name,
+			alternateName: practice.googleName,
 			description: site.description,
 			url: `${site.url}/`,
 			logo: `${site.url}/favicon.png`,

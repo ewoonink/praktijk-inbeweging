@@ -1,9 +1,8 @@
 <script lang="ts">
 	/**
 	 * Esther's portrait, floated to the top right of the text that follows it,
-	 * so the heading and the first lines run along its left side. Shown on the
-	 * page about her and on the welcome page: one component, so the file,
-	 * its dimensions and its alt text are written down once.
+	 * so the first lines run along its left side. A component of its own, so
+	 * the file, its dimensions and its alt text are in one place.
 	 *
 	 * The photo is imported from `#site/assets` like the logo, rather than
 	 * placed in the markdown: the content has no image fields yet, and markdown

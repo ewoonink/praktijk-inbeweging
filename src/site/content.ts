@@ -7,7 +7,6 @@
  */
 
 import { createContent, type MarkdownModule } from '#lib/content/index.ts';
-import { icons } from '#site/icons.ts';
 import { isTemplateName, templateNames } from '#site/templates/names.ts';
 
 const modules = import.meta.glob<MarkdownModule>('/src/content/**/*.md', { eager: true });
@@ -16,21 +15,14 @@ const modules = import.meta.glob<MarkdownModule>('/src/content/**/*.md', { eager
 // so every link points at the URL the page is actually served at.
 export const content = createContent(modules, '/src/content/', { trailingSlash: true });
 
-// `template` and `icon` name things that exist in code, not in the content. A
-// typo would otherwise render the wrong template or an empty ball without any
-// warning; checked here, it fails the build and names the file.
+// `template` names something that exists in code, not in the content. Checked
+// here, a typo fails the build and names the file.
 for (const page of content.pages) {
-	const { template, icon } = page.meta;
+	const { template } = page.meta;
 
 	if (template !== undefined && !isTemplateName(template)) {
 		throw new Error(
 			`${page.file}: unknown template "${template}"; known are ${templateNames.join(', ')}`
-		);
-	}
-
-	if (icon !== undefined && !(icon in icons)) {
-		throw new Error(
-			`${page.file}: unknown icon "${icon}"; known are ${Object.keys(icons).join(', ')}`
 		);
 	}
 }

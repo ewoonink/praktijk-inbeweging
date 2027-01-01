@@ -32,8 +32,6 @@ export type PageMeta = {
 	 * own; without one the site uses its default template.
 	 */
 	template?: string;
-	/** Name of an icon from the site's icon set, shown where the page is listed. */
-	icon?: string;
 };
 
 /**

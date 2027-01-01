@@ -3,7 +3,7 @@
  * tags, the sitemap, robots.txt and the structured data. The root layout hands
  * it to the generic components in `#lib` through `setSiteConfig()`.
  *
- * The practice itself — address, phone, the online agenda — is in
+ * The practice itself — address, phone, registrations — is in
  * `practice.ts`. `<html lang>` is set separately, in `src/app.html`.
  */
 
@@ -17,7 +17,7 @@ export const site: SiteConfig = {
 	name: 'Praktijk in Beweging',
 	title: 'Praktijk in Beweging — haptotherapie en fysiotherapie in Amsterdam',
 	description:
-		'Welkom bij Praktijk in Beweging van Esther Woonink. Een praktijk voor haptotherapie, fysiotherapie en manuele therapie.',
+		'Praktijk in Beweging van Esther Woonink op IJburg in Amsterdam: haptotherapie, fysiotherapie en manuele therapie. Heb je een vraag? Bel of mail Esther.',
 	lang: 'nl',
 	locale: 'nl_NL',
 	ogImage: null,

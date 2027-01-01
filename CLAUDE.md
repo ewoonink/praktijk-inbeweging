@@ -12,7 +12,7 @@ Website of `Praktijk in Beweging` (`praktijk-inbeweging.nl`), Esther Woonink's p
 
 Every page is a markdown file under `src/content`; the file path is the URL. One catch-all route renders them all, and the sitemap follows from the files.
 
-The site is one page, `src/content/index.md`, without a menu. That page has the template `welkom`. The templates, icons and rates for other pages are still there but unused. The practice's details are in `src/site/practice.ts`.
+The site is one page, `src/content/index.md`, without a menu. That page has the template `welkom`. The practice's details are in `src/site/practice.ts`.
 
 ## Technology Stack
 
@@ -45,24 +45,21 @@ The site is one page, `src/content/index.md`, without a menu. That page has the 
     ├── content/               # ONLY markdown pages, in any folder depth
     ├── site/                  # everything specific to this website
     │   ├── site.ts            # SiteConfig values: name, url, lang, locale, description
-    │   ├── practice.ts        # name, address, phone, e-mail, MijnDiad environment, registrations
-    │   ├── rates.ts           # the rates, filled into pages as [[tarief-<name>]]
-    │   ├── content.ts         # the import.meta.glob over src/content; checks template and icon
-    │   ├── icons.ts           # the icons a page can name in its frontmatter
+    │   ├── practice.ts        # name, address, phone, e-mail, registrations
+    │   ├── content.ts         # the import.meta.glob over src/content; checks the template
     │   ├── icons/             # icons drawn for this site, in Lucide's line style
     │   ├── structured-data.ts # site-wide JSON-LD: WebSite and Physiotherapy
     │   ├── theme.css          # this site's colour values, with the candidate palettes
     │   ├── layout.css         # gutter, header width, text column
     │   ├── typography.css     # text sizes and spaces: headings, paragraphs, running text
     │   ├── assets/            # the logo and Esther's photo; imported, so Vite fingerprints them
-    │   ├── templates/         # Standard, Home, Contact, About, Booking,
-    │   │                      # Welcome; names.ts, index.ts (registry)
-    │   └── components/        # SiteHeader, SiteFooter, Logo, BookingButton,
-    │                          # PageCards, CtaBlock, PaletteSwitcher
+    │   ├── templates/         # Welcome; names.ts, index.ts (registry)
+    │   └── components/        # SiteHeader, SiteFooter, Logo, Portrait,
+    │                          # PaletteSwitcher
     ├── lib/                   # ONLY generic code, reusable on any site
-    │   ├── components/        # Page, Prose, Seo, JsonLd, Breadcrumbs, MijnDiadScheduler
+    │   ├── components/        # Page, Prose, Seo, JsonLd, Breadcrumbs
     │   │   └── ui/            # shadcn-svelte primitives — see the customizations register
-    │   ├── content/           # markdown → pages, tree, menu; remark plugins, placeholders
+    │   ├── content/           # markdown → pages, tree, menu; remark plugins
     │   ├── styles/base.css    # variants, base layer, token names → Tailwind
     │   ├── styles/typography.css # how text looks: headings, p, links, lists, quotes, code, tables
     │   ├── site-config.ts     # SiteConfig type, context, absoluteUrl()
@@ -95,7 +92,7 @@ No test runner is configured. `npm run check` and `npm run build` are the gates:
 
 The rules for pages — file path to URL, frontmatter, menu, section lists — are agent instruction `content-model`. This section covers only how the code implements them.
 
-`.md` is registered as a Svelte extension and preprocessed by mdsvex, so a markdown file *is* a component. `src/site/content.ts` globs `/src/content/**/*.md` and hands the modules to `createContent()` from `#lib/content/index.ts`, which returns the pages, a lookup by URL, the children and the ancestors of a URL, and the menu. `content.ts` then checks every page's `template` and `icon` against the names the site knows, so a typo fails the build with the file name. The glob lives in `#site` because Vite only accepts a literal pattern. Before mdsvex, `preprocessPlaceholders()` from `#lib/content/preprocess-placeholders.js` replaces `[[tarief-<name>]]` in the raw file, frontmatter included, with the amount from `#site/rates.ts` (wired up in `vite.config.ts`), so a rate is written down once; an unknown name fails the build. The `remarkTrailingBackslash` plugin only strips a `\` at the end of a paragraph; it stays so `#lib` remains interchangeable with the hermanfransen-nl site. `remarkEscapeSvelte` writes `{`, `}` and `<` in the text as entities, so they are shown as text instead of failing the build; HTML in the markdown shows as text too. `remarkFollowedLinks` takes the `rel="nofollow"` that mdsvex puts on every external link off the links to Esther's own sites (`practice.therapist.website` and the site for physiotherapy and manual therapy). `remarkLinkIcons` puts an icon in front of a link to one of those sites when it stands alone in a list item, as on the welcome page; which site gets which icon is set in `vite.config.ts`.
+`.md` is registered as a Svelte extension and preprocessed by mdsvex, so a markdown file *is* a component. `src/site/content.ts` globs `/src/content/**/*.md` and hands the modules to `createContent()` from `#lib/content/index.ts`, which returns the pages, a lookup by URL, the children and the ancestors of a URL, and the menu. `content.ts` then checks every page's `template` against the names the site knows, so a typo fails the build with the file name. The glob lives in `#site` because Vite only accepts a literal pattern. The `remarkTrailingBackslash` plugin only strips a `\` at the end of a paragraph; it stays so `#lib` remains interchangeable with the hermanfransen-nl site. `remarkEscapeSvelte` writes `{`, `}` and `<` in the text as entities, so they are shown as text instead of failing the build; HTML in the markdown shows as text too. `remarkFollowedLinks` takes the `rel="nofollow"` that mdsvex puts on every external link off the links to Esther's own sites (`practice.therapist.website` and the site for physiotherapy and manual therapy). `remarkLinkIcons` puts an icon in front of a link to one of those sites when it stands alone in a list item, as on the welcome page; which site gets which icon is set in `vite.config.ts`.
 
 ### Routing
 
@@ -105,17 +102,17 @@ The rules for pages — file path to URL, frontmatter, menu, section lists — a
 
 ### Site details reach generic components through context
 
-`#lib/site-config.ts` defines the `SiteConfig` type and a `setSiteConfig`/`getSiteConfig` pair. The root layout calls `setSiteConfig(site)` once; `<Seo />` and `<Breadcrumbs />` read it with `getSiteConfig()`. That is how `#lib` stays free of imports from `#site`. The root layout also emits the site-wide JSON-LD from `#site/structured-data.ts`: `WebSite` and the practice as `Physiotherapy`, built from `practice.ts` like the footer and the contact page, so the name, address and phone number are the same everywhere. `<html lang>` is the one site detail outside `src/site`: it is fixed in `src/app.html`.
+`#lib/site-config.ts` defines the `SiteConfig` type and a `setSiteConfig`/`getSiteConfig` pair. The root layout calls `setSiteConfig(site)` once; `<Seo />` and `<Breadcrumbs />` read it with `getSiteConfig()`. That is how `#lib` stays free of imports from `#site`. The root layout also emits the site-wide JSON-LD from `#site/structured-data.ts`: `WebSite` and the practice as `Physiotherapy`, built from `practice.ts` like the footer and the welcome page, so the name, address and phone number are the same everywhere. `<html lang>` is the one site detail outside `src/site`: it is fixed in `src/app.html`.
 
 ### Layout
 
-`SiteHeader` (wordmark, appointment button; sticky at the top of the screen at every width), `<main>`, `SiteFooter` (practice, registrations), in a column that keeps the footer at the bottom of the screen, with a skip link before it. `Page.svelte` provides the head tags, an optional slot above the heading, the heading and the reading column; `Prose.svelte` wraps a compiled markdown body in `.prose` and has no styling of its own.
+`SiteHeader` (wordmark; sticky at the top of the screen at every width), `<main>`, `SiteFooter` (practice, registrations), in a column that keeps the footer at the bottom of the screen, with a skip link before it. `Page.svelte` provides the head tags, an optional slot above the heading, the heading and the reading column; `Prose.svelte` wraps a compiled markdown body in `.prose` and has no styling of its own.
 
 ### Typography
 
-How text looks is in one file, `#lib/styles/typography.css`, in the base layer: headings, paragraphs, links, `strong`/`em`, quotes, rules, code and tables everywhere they appear, and inside `.prose` (running text) the space between blocks and the bullets and numbers of lists — those stay inside running text because menus, cards and breadcrumbs are lists that lay themselves out. The sizes and spaces it reads (`--heading-1-size`, `--text-size`, `--text-leading`, `--text-space`, …) are set in `src/site/typography.css`. Every `h1`, `h2` and `h3` is the same size wherever it is. A paragraph takes its colour from where it is (the body's text colour, or a quieter footer or quote). A component that deliberately differs says so in its own scoped style, which wins over the base layer, with a comment that starts with `Deviation`: the home page's band and section headings, the appointment band, the cards on the contact page and the space under an h2 in its text, the footer (its text, and its links at line height instead of 44px apart) and the welcome page. Otherwise components only place text (margins, `nowrap`); they do not restyle it.
+How text looks is in one file, `#lib/styles/typography.css`, in the base layer: headings, paragraphs, links, `strong`/`em`, quotes, rules, code and tables everywhere they appear, and inside `.prose` (running text) the space between blocks and the bullets and numbers of lists — those stay inside running text because menus, cards and breadcrumbs are lists that lay themselves out. The sizes and spaces it reads (`--heading-1-size`, `--text-size`, `--text-leading`, `--text-space`, …) are set in `src/site/typography.css`. Every `h1`, `h2` and `h3` is the same size wherever it is. A paragraph takes its colour from where it is (the body's text colour, or a quieter footer or quote). A component that deliberately differs says so in its own scoped style, which wins over the base layer, with a comment that starts with `Deviation`: the footer (its text, and its links at line height instead of 44px apart) and the welcome page. Otherwise components only place text (margins, `nowrap`); they do not restyle it.
 
-The templates in `src/site/templates/`: `standaard` (heading, text, the pages under it as `PageCards`, breadcrumbs and sibling pages below the top level, `CtaBlock`), `home` (a band with heading, the page's quote and introduction and the appointment button, then every top-level section with its pages as balls), `contact` (appointment, address, a Google Maps embed, then the page's text), `over-mij` (Esther's photo at the top right, imported from `src/site/assets` with its dimensions, then the page's text and `CtaBlock`) and `afspraak` (heading, the page's text if any, then the MijnDiad appointment widget and the phone number and e-mail address; no page uses it now) and `welkom` (the one page there is now: logo as heading, photo, text and address; the root layout leaves out the header and footer on a page with this template). The widget is `MijnDiadScheduler` in `#lib`: it loads MijnDiad's script after mount, on that page only, and restarts the widget through `window.mdSchedulerStarter` when SvelteKit navigates back to the page without a reload; `practice.mijnDiadEnvironment` is its `data-env`. Every appointment button is `BookingButton`, which links to the practice's online agenda at MijnDiad, on the subdomain `practice.mijnDiadEnvironment`. The logo is `src/site/assets/logo-esther.svg`, and `logo-esther-stacked.svg` with the tagline on two lines for a phone and the header, shown by `Logo`; the favicon is `static/favicon.svg`, with the same drawing as `static/favicon.png` for Google, which is also the `logo` in the structured data.
+There is one template in `src/site/templates/`, `welkom`: logo as heading, photo, text and address. It is also the default for a page that names none. The root layout leaves out the header and footer on a page with this template, so only the error page shows them. Another template is a component there plus its name in `names.ts` and `index.ts`. The logo is `src/site/assets/logo-esther.svg`, and `logo-esther-stacked.svg` with the tagline on two lines for a phone and the header, shown by `Logo`; the favicon is `static/favicon.svg`, with the same drawing as `static/favicon.png` for Google, which is also the `logo` in the structured data.
 
 ### Theming
 

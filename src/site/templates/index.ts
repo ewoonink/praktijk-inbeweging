@@ -7,11 +7,6 @@
 
 import type { Component } from 'svelte';
 import type { ContentPage } from '#lib/content/index.ts';
-import About from './About.svelte';
-import Booking from './Booking.svelte';
-import Contact from './Contact.svelte';
-import Home from './Home.svelte';
-import Standard from './Standard.svelte';
 import Welcome from './Welcome.svelte';
 import { defaultTemplate, type TemplateName } from './names.ts';
 
@@ -20,11 +15,6 @@ export type TemplateProps = {
 };
 
 const templates: Record<TemplateName, Component<TemplateProps>> = {
-	standaard: Standard,
-	home: Home,
-	contact: Contact,
-	'over-mij': About,
-	afspraak: Booking,
 	welkom: Welcome
 };
 

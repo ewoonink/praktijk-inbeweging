@@ -11,6 +11,7 @@
 	import { content } from '#site/content.ts';
 	import { site } from '#site/site.ts';
 	import { structuredData } from '#site/structured-data.ts';
+	import { defaultTemplate } from '#site/templates/names.ts';
 
 	let { children } = $props();
 
@@ -19,7 +20,10 @@
 	setSiteConfig(site);
 
 	// The welcome page carries the logo and the address itself.
-	const standsAlone = $derived(content.findPage(page.url.pathname)?.meta.template === 'welkom');
+	const current = $derived(content.findPage(page.url.pathname));
+	const standsAlone = $derived(
+		current !== undefined && (current.meta.template ?? defaultTemplate) === 'welkom'
+	);
 </script>
 
 <!-- Site-wide structured data: the website and the practice. Title,

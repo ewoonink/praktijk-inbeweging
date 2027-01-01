@@ -1,5 +1,5 @@
 /**
- * The templates a page can name in its frontmatter (`template: home`).
+ * The templates a page can name in its frontmatter (`template: welkom`).
  *
  * A module of its own, apart from the registry in `index.ts`: the content
  * module checks every page against these names, and the templates themselves
@@ -7,19 +7,12 @@
  * cycle.
  */
 
-export const templateNames = [
-	'standaard',
-	'home',
-	'contact',
-	'over-mij',
-	'afspraak',
-	'welkom'
-] as const;
+export const templateNames = ['welkom'] as const;
 
 export type TemplateName = (typeof templateNames)[number];
 
 /** The template of a page without `template` in its frontmatter. */
-export const defaultTemplate: TemplateName = 'standaard';
+export const defaultTemplate: TemplateName = 'welkom';
 
 export function isTemplateName(name: string): name is TemplateName {
 	return (templateNames as readonly string[]).includes(name);

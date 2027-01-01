@@ -1,11 +1,11 @@
 /**
- * The practice: name, address, phone, e-mail, its environment in MijnDiad and the
- * registrations. The header, the footer, the contact page, the call to action
- * and the structured data all read it from here, so the name, address and
- * phone number (NAP) are written down once and are the same everywhere —
- * which local search depends on.
+ * The practice: name, address, phone, e-mail and the registrations. The logo,
+ * the welcome page, the footer and the structured data all read it from here,
+ * so the name, address and phone number (NAP) are written down once and are the
+ * same everywhere — which local search depends on.
  *
- * Keep these exactly as they are in the Google Business Profile.
+ * Keep the address and phone number exactly as they are in the Google Business
+ * Profile. The name differs there, see `googleName`.
  *
  * `vite.config.ts` imports this file, so it stays plain TypeScript without
  * `#` imports.
@@ -16,7 +16,7 @@ export const practice = {
 	tagline: 'Haptotherapie, fysiotherapie en manuele therapie',
 	therapist: {
 		name: 'Esther Woonink',
-		jobTitle: 'Fysiotherapeut en manueel therapeut',
+		jobTitle: 'Haptotherapeut, fysiotherapeut en manueel therapeut',
 		/** Her other site, for haptotherapy. It tells search engines and AI
 		 * search that both sites are about the same person. */
 		website: 'https://www.estherwoonink.nl/'
@@ -40,13 +40,13 @@ export const practice = {
 	/** The practice's Google Business Profile, by its permanent number (`cid`)
 	 * rather than by the short link that Google's share button makes. */
 	googleProfile: 'https://www.google.com/maps?cid=2313370472843222222',
+	/** The name of the practice in that profile. Only in the structured data, as
+	 * its other name, so search engines see that both are the same practice.
+	 * Change it together with the profile. */
+	googleName: 'Haptotherapie, Fysiotherapie Esther Woonink',
 	/** As visitors read it. */
 	phone: '06-26716944',
 	email: 'info@estherwoonink.nl',
-	/** The practice's environment in MijnDiad, for the appointment widget on
-	 * the appointment page: the subdomain of its client portal,
-	 * `estherwoonink.clientomgeving.nl`. */
-	mijnDiadEnvironment: 'estherwoonink',
 	registrations: {
 		big: '29046216704',
 		kngf: '31692'
@@ -55,6 +55,3 @@ export const practice = {
 
 /** The phone number in international form, for `tel:` links and structured data. */
 export const phoneInternational = `+31${practice.phone.replace(/\D/g, '').slice(1)}`;
-
-/** The address on one line, e.g. for a map. */
-export const addressLine = `${practice.address.street}, ${practice.address.postalCode} ${practice.address.city}`;

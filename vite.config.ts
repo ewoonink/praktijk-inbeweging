@@ -1,12 +1,10 @@
 import adapter from '@sveltejs/adapter-static';
 import { mdsvex } from 'mdsvex';
-import { preprocessPlaceholders } from './src/lib/content/preprocess-placeholders.js';
 import { remarkEscapeSvelte } from './src/lib/content/remark-escape-svelte.js';
 import { remarkFollowedLinks } from './src/lib/content/remark-followed-links.js';
 import { remarkLinkIcons } from './src/lib/content/remark-link-icons.js';
 import { remarkTrailingBackslash } from './src/lib/content/remark-trailing-backslash.js';
 import { practice } from './src/site/practice.ts';
-import { ratePlaceholders } from './src/site/rates.ts';
 import tailwindcss from '@tailwindcss/vite';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
@@ -34,9 +32,6 @@ export default defineConfig({
 			// authored in `.md` and compiled to Svelte components at build time.
 			extensions: ['.svelte', '.md'],
 			preprocess: [
-				// `[[tarief-behandeling]]` and the like become the amounts in
-				// `src/site/rates.ts`, before mdsvex sees the file.
-				preprocessPlaceholders({ values: ratePlaceholders }),
 				mdsvex({
 					extensions: ['.md'],
 					// `remarkEscapeSvelte` keeps `{`, `}` and `<` in the text as text, so

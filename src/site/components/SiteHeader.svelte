@@ -1,30 +1,23 @@
 <script lang="ts">
 	/**
-	 * The logo and the appointment button. The site is one page, so there is no
-	 * menu; the button stays in the header at every width, because it is what
-	 * the site is for.
+	 * The logo, as the link to the home page. The site is one page without a menu
+	 * and does not use the online agenda, so there is nothing else in it. The
+	 * welcome page carries its own logo; this header is for the error page and
+	 * any page that is added later.
 	 */
-	import BookingButton from '#site/components/BookingButton.svelte';
 	import Logo from '#site/components/Logo.svelte';
 </script>
 
 <header class="site-header">
 	<div class="bar">
 		<Logo />
-
-		<span class="booking-short">
-			<BookingButton label="Afspraak" size="compact" icon={false} />
-		</span>
-		<span class="booking-long">
-			<BookingButton label="Afspraak maken" size="compact" />
-		</span>
 	</div>
 </header>
 
 <style>
 	/* The header stays at the top of the screen while the page scrolls, on
-	   every width: the appointment button is always one tap away. Sticky rather than fixed, so it keeps its place in the column and
-	   the page needs no padding to start below it. Its background is opaque,
+	   every width. Sticky rather than fixed, so it keeps its place in the
+	   column and the page needs no padding to start below it. Its background is opaque,
 	   so text scrolls out of sight underneath. Above the page, below the
 	   palette switcher (40) and the skip link (60). */
 	.site-header {
@@ -44,27 +37,10 @@
 	.bar {
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
-		gap: 0.75rem;
 		box-sizing: content-box;
 		max-width: var(--page-max, 72rem);
 		margin-inline: auto;
 		padding: 0.625rem var(--page-gutter, 1.25rem);
-	}
-
-	/* A short label on a phone, the long one as soon as the room allows. */
-	.booking-long {
-		display: none;
-	}
-
-	@media (min-width: 30rem) {
-		.booking-short {
-			display: none;
-		}
-
-		.booking-long {
-			display: inline;
-		}
 	}
 
 	@media (min-width: 64rem) {

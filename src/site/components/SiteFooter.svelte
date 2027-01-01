@@ -96,8 +96,7 @@
 	/* Deviation from the 44px tap target, on every screen: the footer's links
 	   sit at its line height (24px), like the lines of the address. At 44px
 	   apart the phone number and e-mail address read as two loose lines. 24px
-	   is still the WCAG 2.2 AA minimum, and both are also in the appointment
-	   band above the footer. */
+	   is still the WCAG 2.2 AA minimum. */
 	.contact {
 		margin-block-start: 0.75rem;
 	}
