@@ -12,6 +12,13 @@ import type { SiteConfig } from '#lib/site-config.ts';
 
 const url = 'https://praktijk-inbeweging.nl';
 
+/**
+ * While `true`, the site has no dark mode: every visitor gets the normal, light
+ * colours, also when their device is set to dark. Set it to `false` and the site
+ * follows the device again, with the `.dark` colours in `theme.css`.
+ */
+export const darkModeDisabled: boolean = true;
+
 export const site: SiteConfig = {
 	url,
 	name: 'Praktijk in Beweging',

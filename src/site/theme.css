@@ -30,7 +30,9 @@
  * Light values sit in `:root`, dark values in `.dark`. `mode-watcher` puts the
  * `.dark` class on <html>, so both themes stay in step automatically. Every
  * token is declared on <html>, so a token that refers to another one is worked
- * out again whenever the palette or the theme changes.
+ * out again whenever the palette or the theme changes. While
+ * `darkModeDisabled` in `site.ts` is `true`, nothing sets `.dark` and only the
+ * light values are used.
  */
 
 /* ── 1. Palettes ───────────────────────────────────────────────────────── */

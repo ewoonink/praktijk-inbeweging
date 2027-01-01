@@ -9,7 +9,7 @@
 	import SiteFooter from '#site/components/SiteFooter.svelte';
 	import SiteHeader from '#site/components/SiteHeader.svelte';
 	import { content } from '#site/content.ts';
-	import { site } from '#site/site.ts';
+	import { darkModeDisabled, site } from '#site/site.ts';
 	import { structuredData } from '#site/structured-data.ts';
 	import { defaultTemplate } from '#site/templates/names.ts';
 
@@ -30,7 +30,12 @@
      description and canonical come from <Seo /> per page. -->
 <JsonLd data={structuredData} />
 
-<ModeWatcher />
+<!-- Left out altogether instead of set to light: it remembers the mode in the
+     browser, so for anyone who visited before it would keep following the
+     device. Without it nothing puts `.dark` on <html>. -->
+{#if !darkModeDisabled}
+	<ModeWatcher />
+{/if}
 
 {#if standsAlone}
 	<!-- The page fills the screen on its own, without header or footer. -->
@@ -57,7 +62,8 @@
 
 <PaletteSwitcher />
 
-<Toaster />
+<!-- The toaster looks at the device by itself, also without <ModeWatcher />. -->
+<Toaster {...darkModeDisabled ? { theme: 'light' } : {}} />
 
 <style>
 	.shell {
