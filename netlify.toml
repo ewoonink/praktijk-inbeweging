@@ -6,6 +6,16 @@
   # SvelteKit 3 needs Node 22.17 or later; kept in step with `.nvmrc`.
   NODE_VERSION = "22"
 
+# The project's own Netlify address serves the same site a second time, so it
+# points at the real domain. Only this exact address: deploy previews and branch
+# deploys have a prefix in front of it and are left alone. `force`, because the
+# pages exist here too and would otherwise be served.
+[[redirects]]
+  from = "https://praktijk-inbeweging.netlify.app/*"
+  to = "https://praktijk-inbeweging.nl/:splat"
+  status = 301
+  force = true
+
 # Files under /_app/immutable/ have a hash of their content in their name, so
 # a changed file gets a new URL. Browsers may keep them for good, instead of
 # asking again on every visit (Netlify's default).
