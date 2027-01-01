@@ -100,9 +100,32 @@
 	.intro :global(li a) {
 		display: inline-flex;
 		align-items: center;
+		gap: 0.75rem;
 		min-height: 44px;
 		font-weight: 600;
 		text-decoration-line: underline;
+		/* Beside its icon the longest one does not fit on the narrowest phones. */
+		white-space: normal;
+	}
+
+	.intro :global(li + li) {
+		margin-block-start: 0.5rem;
+	}
+
+	/* The icon in front of each link, which `remarkLinkIcons` puts there, in a
+	   round green field like the balls in `PageCards`. The field is the icon's
+	   own padding: 28px of drawing in a ball of 44px, as high as the link.
+	   Smaller, the weave of the endless knot closes up. */
+	.intro :global(li svg) {
+		box-sizing: content-box;
+		flex: none;
+		width: 28px;
+		height: 28px;
+		padding: 8px;
+		border-radius: 50%;
+		background: var(--surface-brand);
+		color: var(--brand);
+		stroke-width: 1.75;
 	}
 
 	/* Phone numbers and addresses do not break in the middle. */

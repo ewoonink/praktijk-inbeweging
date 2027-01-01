@@ -17,7 +17,7 @@ export const site: SiteConfig = {
 	name: 'Praktijk in Beweging',
 	title: 'Praktijk in Beweging — haptotherapie en fysiotherapie in Amsterdam',
 	description:
-		'Welkom bij Praktijk in Beweging van Esther Woonink. Zij biedt haptotherapie, fysiotherapie en manuele therapie aan.',
+		'Welkom bij Praktijk in Beweging van Esther Woonink. Een praktijk voor haptotherapie, fysiotherapie en manuele therapie.',
 	lang: 'nl',
 	locale: 'nl_NL',
 	ogImage: null,

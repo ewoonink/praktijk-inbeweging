@@ -1,10 +1,10 @@
 ---
 title: Praktijk in Beweging — haptotherapie en fysiotherapie in Amsterdam
-description: Welkom bij Praktijk in Beweging van Esther Woonink. Zij biedt haptotherapie, fysiotherapie en manuele therapie aan.
+description: Welkom bij Praktijk in Beweging van Esther Woonink. Een praktijk voor haptotherapie, fysiotherapie en manuele therapie.
 template: welkom
 ---
 
-Welkom bij Praktijk in Beweging van Esther Woonink. Zij biedt haptotherapie, fysiotherapie en manuele therapie aan. Kijk voor meer informatie op de onderstaande websites.
+Welkom bij Praktijk in Beweging van Esther Woonink. Een praktijk voor haptotherapie, fysiotherapie en manuele therapie. Kijk voor meer informatie op de onderstaande websites.
 
 - [Haptotherapie](https://www.estherwoonink.nl/)
 - [Fysiotherapie en manuele therapie](https://fysiotherapie-manueletherapie-inbeweging.nl/)

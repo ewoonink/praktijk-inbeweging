@@ -15,7 +15,7 @@
  */
 
 /** The host name without `www.`; empty for a link within the site. */
-function hostOf(/** @type {string} */ url) {
+export function hostOf(/** @type {string} */ url) {
 	return URL.canParse(url) ? new URL(url).hostname.replace(/^www\./, '') : '';
 }
 

@@ -3,6 +3,7 @@ import { mdsvex } from 'mdsvex';
 import { preprocessPlaceholders } from './src/lib/content/preprocess-placeholders.js';
 import { remarkEscapeSvelte } from './src/lib/content/remark-escape-svelte.js';
 import { remarkFollowedLinks } from './src/lib/content/remark-followed-links.js';
+import { remarkLinkIcons } from './src/lib/content/remark-link-icons.js';
 import { remarkTrailingBackslash } from './src/lib/content/remark-trailing-backslash.js';
 import { practice } from './src/site/practice.ts';
 import { ratePlaceholders } from './src/site/rates.ts';
@@ -10,6 +11,9 @@ import tailwindcss from '@tailwindcss/vite';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 import { execSync } from 'node:child_process';
+
+/** Esther's site for physiotherapy and manual therapy. */
+const physiotherapySite = 'https://fysiotherapie-manueletherapie-inbeweging.nl/';
 
 function getCommitId(): string {
 	// `COMMIT_REF` is set by Netlify during a build.
@@ -38,17 +42,18 @@ export default defineConfig({
 					// `remarkEscapeSvelte` keeps `{`, `}` and `<` in the text as text, so
 					// whatever is written there cannot break the build.
 					// `remarkFollowedLinks` lets search engines count the links to
-					// Esther's own sites.
+					// Esther's own sites; `remarkLinkIcons` puts an icon in front of them.
 					remarkPlugins: [
 						remarkTrailingBackslash,
 						remarkEscapeSvelte,
+						[remarkFollowedLinks, { sites: [practice.therapist.website, physiotherapySite] }],
 						[
-							remarkFollowedLinks,
+							remarkLinkIcons,
 							{
-								sites: [
-									practice.therapist.website,
-									'https://fysiotherapie-manueletherapie-inbeweging.nl/'
-								]
+								icons: {
+									[practice.therapist.website]: '#site/icons/EndlessKnot.svelte',
+									[physiotherapySite]: '#site/icons/Spine.svelte'
+								}
 							}
 						]
 					]
